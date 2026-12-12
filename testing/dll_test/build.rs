@@ -1,6 +1,6 @@
 // build.rs
 //fn main() {
-//    println!("cargo:rustc-link-search=native=/home/jonas/Code2/C++/my_cplusplus/Navigation/Pathing/build");
+//    println!("cargo:rustc-link-search=native=/home/jonas/dev/cpp/my_cplusplus/Navigation/Pathing/build");
 //}
 
 use std::env;
@@ -13,11 +13,11 @@ fn main() {
         if let Ok(code_root_dir) = env::var("code_root_dir") {
             // Define source path
             let source_path = format!(
-                "{}\\Code2\\C++\\my_cplusplus\\Navigation\\Pathing\\build\\Release\\Navigation.dll",
+                "{}\\dev\\cpp\\my_cplusplus\\Navigation\\Pathing\\build\\Release\\Navigation.dll",
                 code_root_dir
             );
             let link_path = format!(
-                "{}\\Code2\\C++\\my_cplusplus\\Navigation\\Pathing\\build\\Release",
+                "{}\\dev\\cpp\\my_cplusplus\\Navigation\\Pathing\\build\\Release",
                 code_root_dir
             );
             println!("cargo:rustc-link-search=native={}", link_path);
@@ -74,7 +74,7 @@ fn main() {
         }
     } else {
         // Non-Windows
-        println!("cargo:rustc-link-search=native=/home/jonas/Code2/C++/my_cplusplus/Navigation/Pathing/build");
+        println!("cargo:rustc-link-search=native=/home/jonas/dev/cpp/my_cplusplus/Navigation/Pathing/build");
     }
 }
 
